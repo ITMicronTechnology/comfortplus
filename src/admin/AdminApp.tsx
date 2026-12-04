@@ -4,6 +4,7 @@ import './admin.css';
 import { api, getToken, setToken, setUnauthorizedHandler } from './api';
 import { AdminProvider, useAdmin } from './AdminContext';
 import { Icon } from './ui';
+import { IntroProvider } from '../components/IntroSplash';
 import Dashboard from './pages/Dashboard';
 import Visitors from './pages/Visitors';
 import Leads from './pages/Leads';
@@ -62,9 +63,6 @@ function Login({ onLogin }: { onLogin: (isDefault: boolean) => void }) {
     <div className="admin-root a-login">
       <div className="a-login-art">
         <img src="/images/comfort-plus-logo-round.png" alt="Comfort+" />
-        <h2>
-          Comfort<em>+</em> Admin
-        </h2>
         <p>Manage your catalogue, banners, page content and see who's visiting — all in one place.</p>
         <span className="a-login-foot">Powered by MetroPlus</span>
       </div>
@@ -200,6 +198,14 @@ function Shell() {
 }
 
 export default function AdminApp() {
+  return (
+    <IntroProvider>
+      <AdminGate />
+    </IntroProvider>
+  );
+}
+
+function AdminGate() {
   const [status, setStatus] = useState<'checking' | 'in' | 'out'>(() => (getToken() ? 'checking' : 'out'));
   const [isDefault, setIsDefault] = useState(false);
 

@@ -7,11 +7,13 @@ import CategoryCard from '../components/CategoryCard';
 import ProductCard from '../components/ProductCard';
 import PromoBanner from '../components/PromoBanner';
 import { useSite } from '../context/SiteContext';
+import { useIntroDone } from '../components/IntroSplash';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Home() {
   const { content, alt } = useSite();
+  const introDone = useIntroDone();
   const h = content.home;
   const bestsellers = content.products.filter((p) => p.bestseller && !p.hidden);
   const heroAlts = ['Folded white hotel towels', 'Hotel bed linen detail', 'Hotel room amenities tray'];
@@ -26,7 +28,7 @@ export default function Home() {
               className="eyebrow"
               style={{ display: 'block', marginBottom: 14 }}
               initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={introDone ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.55, ease: EASE }}
             >
               {h.eyebrow}
@@ -34,7 +36,7 @@ export default function Home() {
 
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={introDone ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
             >
               {h.titleBefore}
@@ -45,7 +47,7 @@ export default function Home() {
             <motion.p
               className="lead"
               initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={introDone ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
             >
               {h.lead}
@@ -54,7 +56,7 @@ export default function Home() {
             <motion.div
               className="actions"
               initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={introDone ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
             >
               <Link to="/products" className="btn btn-brass">
@@ -70,7 +72,7 @@ export default function Home() {
             <motion.div
               className="fold f1"
               initial={{ opacity: 0, x: -40, y: -20, rotate: -14 }}
-              animate={{ opacity: 1, x: 0, y: 0, rotate: -4 }}
+              animate={introDone ? { opacity: 1, x: 0, y: 0, rotate: -4 } : undefined}
               whileHover={{ rotate: 0, scale: 1.03 }}
               transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
             >
@@ -80,7 +82,7 @@ export default function Home() {
             <motion.div
               className="fold f2"
               initial={{ opacity: 0, x: 40, y: 10, rotate: 12 }}
-              animate={{ opacity: 1, x: 0, y: 0, rotate: 3 }}
+              animate={introDone ? { opacity: 1, x: 0, y: 0, rotate: 3 } : undefined}
               whileHover={{ rotate: 0, scale: 1.03 }}
               transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
             >
@@ -90,7 +92,7 @@ export default function Home() {
             <motion.div
               className="fold f3"
               initial={{ opacity: 0, x: -24, y: 30, rotate: -10 }}
-              animate={{ opacity: 1, x: 0, y: 0, rotate: -2 }}
+              animate={introDone ? { opacity: 1, x: 0, y: 0, rotate: -2 } : undefined}
               whileHover={{ rotate: 0, scale: 1.03 }}
               transition={{ duration: 0.7, delay: 0.45, ease: EASE }}
             >

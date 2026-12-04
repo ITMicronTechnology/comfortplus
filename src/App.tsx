@@ -12,6 +12,7 @@ import ScrollProgress from './components/ScrollProgress';
 import AnnouncementBar from './components/AnnouncementBar';
 import PromoPopup from './components/PromoPopup';
 import Snowfall from './components/Snowfall';
+import { SiteIntroProvider } from './components/IntroSplash';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import About from './pages/About';
@@ -47,6 +48,7 @@ function PageviewTracker() {
 function PublicSite() {
   return (
     <SiteProvider>
+      <SiteIntroProvider>
       <QuoteProvider>
         <PageviewTracker />
         <ScrollToTop />
@@ -62,6 +64,7 @@ function PublicSite() {
         <PromoPopup />
         <Snowfall />
       </QuoteProvider>
+      </SiteIntroProvider>
     </SiteProvider>
   );
 }

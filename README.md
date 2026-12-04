@@ -14,6 +14,24 @@ npm run lint      # oxlint
 
 Requires Node 18+.
 
+## Admin panel (`/admin`)
+
+`npm run dev` now also runs a small built-in API, so the admin works at **http://localhost:5173/admin**.
+
+- **Default password:** `comfortplus-admin`. Change it straight away in *Settings*, or set `ADMIN_PASSWORD` before the first start.
+- **What you can manage:** visitors/analytics, quote requests (leads), products (photos, gallery, sizes, discount badges, hide/show), categories, banners & discounts (home slider, products-page banner, popup offer — with start/end dates and promo codes), media library (upload + title/alt/caption/tags per photo), all page text, logos, colours, SEO, announcement bar, contact details and social links.
+- Edits are drafts until you press **Publish changes**.
+- **Data** lives in `server/data/` (`site.json`, `analytics.json`, `leads.json`, `auth.json`, `uploads/`) — back this folder up. Override the location with `CP_DATA_DIR`.
+
+### Production
+
+```bash
+npm run build
+npm start          # serves dist/ + API on http://localhost:3000 (PORT to change)
+```
+
+The admin needs this Node server. On plain static hosting (no Node) the public site still works with its built-in default content, but the admin, tracking and lead logging won't.
+
 ## What changed vs. the original site
 
 - **Framework**: 4 static HTML pages → a Vite + React Router SPA (`Home`, `Products`, `About`, `Contact`).

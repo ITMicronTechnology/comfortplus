@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSite } from '../context/SiteContext';
 import { PromoCta } from './PromoBanner';
+import { useIntroDone } from './IntroSplash';
 
 const SEEN_KEY = 'cp_popup_seen';
 
@@ -12,9 +13,10 @@ export default function PromoPopup() {
   const { pathname } = useLocation();
   const promo = promos('popup')[0];
   const [open, setOpen] = useState(false);
+  const introDone = useIntroDone();
 
   useEffect(() => {
-    if (!promo || pathname === '/contact') return;
+    if (!introDone || !promo || pathname === '/contact') return;
     let seen: string[] = [];
     try {
       seen = JSON.parse(sessionStorage.getItem(SEEN_KEY) || '[]');
@@ -31,7 +33,7 @@ export default function PromoPopup() {
       }
     }, 2500);
     return () => window.clearTimeout(t);
-  }, [promo, pathname]);
+  }, [promo, pathname, introDone]);
 
   useEffect(() => {
     if (!open) return;
