@@ -69,7 +69,7 @@ export function Card({ title, subtitle, actions, children, className = '', pad =
   pad?: boolean;
 }) {
   return (
-    <section className={`a-card ${className}`}>
+    <div className={`a-card ${className}`}>
       {(title || actions) && (
         <header className="a-card-head">
           <div>
@@ -80,7 +80,7 @@ export function Card({ title, subtitle, actions, children, className = '', pad =
         </header>
       )}
       <div className={pad ? 'a-card-body' : ''}>{children}</div>
-    </section>
+    </div>
   );
 }
 
@@ -405,13 +405,21 @@ export function StatCard({ label, value, delta, hint, icon }: {
 }
 
 export function delta(now: number, before: number): number | null {
-  if (!before) return now ? null : 0;
+  if (!before) return null;
   return (now - before) / before;
 }
 
 export function AreaChart({ data, height = 240 }: { data: { date: string; pageviews: number; visitors: number }[]; height?: number }) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 800;
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(800);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(280, Math.round(e.contentRect.width))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const H = height;
   const P = { t: 16, r: 12, b: 28, l: 36 };
   const max = Math.max(4, ...data.map((d) => d.pageviews));
@@ -421,12 +429,12 @@ export function AreaChart({ data, height = 240 }: { data: { date: string; pagevi
   const line = (key: 'pageviews' | 'visitors') => data.map((d, i) => `${i ? 'L' : 'M'}${x(i)},${y(d[key])}`).join(' ');
   const area = `${line('pageviews')} L${x(data.length - 1)},${y(0)} L${x(0)},${y(0)} Z`;
   const ticks = [0, 1, 2, 3, 4].map((i) => (nice / 4) * i);
-  const labelEvery = Math.ceil(data.length / 8);
+  const labelEvery = Math.ceil(data.length / Math.max(3, Math.floor(W / 100)));
   const fmt = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
   return (
-    <div className="a-chart">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" onMouseLeave={() => setHover(null)}>
+    <div className="a-chart" ref={boxRef}>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ height: H }} onMouseLeave={() => setHover(null)}>
         <defs>
           <linearGradient id="a-area" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0%" stopColor="var(--a-ink)" stopOpacity="0.22" />
@@ -440,7 +448,7 @@ export function AreaChart({ data, height = 240 }: { data: { date: string; pagevi
           </g>
         ))}
         {data.map((d, i) =>
-          i % labelEvery === 0 || i === data.length - 1 ? (
+          i % labelEvery === 0 || (i === data.length - 1 && i % labelEvery >= labelEvery / 2) ? (
             <text key={d.date} x={x(i)} y={H - 8} textAnchor="middle" className="a-axis">{fmt(d.date)}</text>
           ) : null,
         )}
