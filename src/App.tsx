@@ -11,6 +11,7 @@ import ScrollToTop from './components/ScrollToTop';
 import ScrollProgress from './components/ScrollProgress';
 import AnnouncementBar from './components/AnnouncementBar';
 import PromoPopup from './components/PromoPopup';
+import Snowfall from './components/Snowfall';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import About from './pages/About';
@@ -59,6 +60,7 @@ function PublicSite() {
         <QuoteFloat />
         <WhatsAppFloat />
         <PromoPopup />
+        <Snowfall />
       </QuoteProvider>
     </SiteProvider>
   );
